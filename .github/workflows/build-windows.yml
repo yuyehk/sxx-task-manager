@@ -16,16 +16,20 @@ jobs:
     - name: Set up Flutter
       uses: subosito/flutter-action@v2
       with:
-        flutter-version: '3.19.0' # 指定一个稳定的版本
+        flutter-version: '3.19.0'
         channel: 'stable'
         architecture: x64
+
+    - name: Create Windows Runner
+      working-directory: ./frontend
+      # 因为我们是手动创建的 lib/ 和 pubspec.yaml，缺少 Windows 平台的 C++ 编译文件模板
+      run: |
+        flutter config --enable-windows-desktop
+        flutter create . --platforms=windows
 
     - name: Install dependencies
       working-directory: ./frontend
       run: flutter pub get
-
-    - name: Enable Windows Desktop
-      run: flutter config --enable-windows-desktop
 
     - name: Build Windows EXE
       working-directory: ./frontend
@@ -35,4 +39,4 @@ jobs:
       uses: actions/upload-artifact@v4
       with:
         name: windows-executable
-        path: frontend/build/windows/x64/runner/Release/ # 更新了路径
+        path: frontend/build/windows/x64/runner/Release/
