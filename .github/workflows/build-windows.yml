@@ -11,13 +11,14 @@ jobs:
 
     steps:
     - name: Checkout code
-      uses: actions/checkout@v3
+      uses: actions/checkout@v4
 
     - name: Set up Flutter
       uses: subosito/flutter-action@v2
       with:
-        flutter-version: '3.x'
+        flutter-version: '3.19.0' # 指定一个稳定的版本
         channel: 'stable'
+        architecture: x64
 
     - name: Install dependencies
       working-directory: ./frontend
@@ -31,7 +32,7 @@ jobs:
       run: flutter build windows --release
 
     - name: Upload Artifact
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       with:
         name: windows-executable
-        path: frontend/build/windows/runner/Release/
+        path: frontend/build/windows/x64/runner/Release/ # 更新了路径
